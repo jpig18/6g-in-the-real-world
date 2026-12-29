@@ -25,18 +25,20 @@ Built over the holidays by [John Pignato](https://github.com/jpig18) on [OpenStr
 
 6 dB is a factor of four in power.
 
-## Why I think this is a breakthrough
+## Why this is important for the future of 6G wireless
 
-It isn't the physics. Ray tracing is decades old, and Sionna already does it well. **It's the street.** Detailed 3D streets have been the hard part, and now one is free to download.
+6G is headed for higher frequencies, where trees, storefronts and poles change the signal more. **The higher 6G goes, the more the plan depends on the map.** Get the street wrong and you can put the antenna in the wrong place.
 
-The research was already pointing here:
+The physics is ready. Ray tracing is decades old, and Sionna already does it well. Detailed 3D streets have been the hard part, and now one is free to download.
+
+The research points the same way:
 
 - **Detail matters.** A December 2026 study built six versions of a street in Sionna, from bare buildings up to objects, foliage and real materials. In areas with trees, leaving out the foliage overestimated capacity "by a factor of 1.64 at 3.5 GHz and 1.87 at 60 GHz". It ran on a map from a driving simulator. Its conclusion: "the main cost of an HF DT lies in scene preparation", meaning a high-fidelity digital twin. ([Yildirim et al., 2026](https://arxiv.org/abs/2612.09180))
 - **Simple maps fall short.** Researchers compared Sionna with real measurements in Rome, on OpenStreetMap buildings all 10 m tall and all concrete. They report that they "were not able to find easy-to-use 3D models of buildings in Rome". ([Manukyan et al., 2025](https://arxiv.org/abs/2507.19653))
 - **Trees matter in this band.** Measurements in Los Angeles from 6 to 18 GHz found about 1.8 dB of extra loss per metre of foliage at 12 to 13 GHz, and note that such studies "remain rare". ([Abbasi et al., 2024](https://arxiv.org/abs/2412.17864))
 - **Detailed streets can match reality.** NYU hand-corrected a campus model, added trees, lamp posts and signs, and checked its ray tracer against measurements at 6.75 and 16.95 GHz. ([Ying et al., 2025](https://arxiv.org/abs/2507.22027))
 
-So I'm not the first to simulate a detailed street. What's new here is that the street is real, scanned, labelled by material and open, and so is every step that follows. You can rerun all of it on a laptop.
+I'm not the first to simulate a detailed street. This one is real, scanned, labelled by material and open, and so is every step that follows. That means anyone working on 6G can test their ideas on a real street, from a laptop.
 
 The method follows [Testolina, Polese and Melodia (2024)](https://arxiv.org/abs/2402.08649), who simulated these three bands across Boston from the city's 3D building data. This is one block, so it neither reproduces nor contradicts their results.
 
