@@ -1,10 +1,10 @@
 # 6G in the Real World
 
-[![Watch the 38 second film](media/poster.jpg)](https://jpig18.github.io/6g-in-the-real-world/media/film.mp4)
+[![6G in the Real World, the 38 second film](media/film.webp)](https://jpig18.github.io/6g-in-the-real-world/media/film.mp4)
 
 **I simulated 6G from a real cell site on a real street. Then I ran it again with the street as plain boxes. On 45% of the sidewalk, the two answers were more than 6 dB apart.**
 
-[Click around the street](https://jpig18.github.io/6g-in-the-real-world/) · [Watch the film](https://jpig18.github.io/6g-in-the-real-world/media/film.mp4) · [Get the numbers](results/comparisons.csv)
+[Click around the street, and see where the antenna points](https://jpig18.github.io/6g-in-the-real-world/) · [Watch the film](https://jpig18.github.io/6g-in-the-real-world/media/film.mp4) · [Get the numbers](results/comparisons.csv)
 
 Built over the holidays by [John Pignato](https://github.com/jpig18) on [OpenStreet3D](https://openstreet3d.org) and NVIDIA's open-source [Sionna](https://github.com/NVlabs/sionna).
 

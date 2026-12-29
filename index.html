@@ -13,12 +13,19 @@
   .actions div { display: flex; gap: 4px; margin-bottom: 6px; padding: 3px; border-radius: 9px; background: #f0f0ee }
   button { flex: 1; padding: 7px 4px; border: 0; border-radius: 7px; font: inherit; font-size: 13px; background: none; cursor: pointer } button[aria-pressed=true] { background: #111; color: #fff } button:focus-visible { outline: 2px solid #1f6bff }
   .key { height: 8px; margin: 12px 0 3px; border-radius: 4px } .ends { display: flex; justify-content: space-between; font-size: 12px; color: #555 }
+  details { margin-top: 12px; padding-top: 10px; border-top: 1px solid #e6e6e2 } summary { cursor: pointer; font-weight: 550 } svg { display: block; width: 100%; margin: 8px 0; border-radius: 8px; background: #f4f4f1 } svg text { font: 600 9px Inter, system-ui, sans-serif }
+  details p { margin: 0 0 8px; font-size: 13px } details .actions div { margin: 0 }
+  @media (max-width: 600px) { aside { top: auto; bottom: 12px; left: 12px; width: auto; right: 12px; max-width: none; padding: 12px } aside > p { display: none } }
   output { display: block; margin-top: 12px; font-weight: 550 } small { display: block; margin-top: 12px; color: #666; font-size: 12px } a { color: #1f5fe0 }
 </style>
 <main><canvas aria-label="Elm Street in 3D"></canvas>
 <aside><h1>6G in the Real World</h1><p>Simulated signal from a real cell site, on a real street.</p>
 <div class="actions"></div><div class="key"></div><div class="ends"><span></span><span></span></div>
 <output aria-live="polite">Loading the street…</output>
-<small>A simulation, not a measurement. <a href="https://github.com/jpig18/6g-in-the-real-world">How it works</a><br>3D street: <a href="https://openstreet3d.org">OpenStreet3D</a>, built by Cyvl and contributors, CC BY 4.0</small></aside></main>
+<details open><summary>Where is the antenna?</summary>
+<svg viewBox="-95 -62 310 118" role="img" aria-label="Map: the antennas are east of the block, on the roof of 49 Davis Square. One of the three points down Elm Street."></svg>
+<p>On the roof of 49 Davis Square, about 17 m up. Of its three directions, the blue one (160° on a compass) covers Elm Street.</p>
+<div class="actions"><div><button id="look">Look at it</button><button id="waves" aria-pressed="true">Waves</button></div></div></details>
+<small>A simulation, not a measurement. The waves show direction, not strength. <a href="https://github.com/jpig18/6g-in-the-real-world">How it works</a><br>3D street: <a href="https://openstreet3d.org">OpenStreet3D</a>, built by Cyvl and contributors, CC BY 4.0</small></aside></main>
 <script type="module" src="index.js"></script>
 </html>
