@@ -32,8 +32,8 @@ def grid(v): g = np.full((24, 132), np.nan); g[C["z"] + 12, C["x"] + 88] = v; re
 fig = plt.figure(figsize=(16, 9), dpi=120, facecolor="white"); A, B = Z["box@12.7"], Z["street@12.7"]; lo, hi = span["12.7"]
 fig.text(.045, .925, "Same street. Same antennas. Different answer.", size=33, weight=600, color=INK)
 fig.text(.045, .878, f"Simulated 12.7 GHz signal on Elm Street, Somerville. On {main['sidewalk_over_6db_pct']:.0f}% of the sidewalk the two differ by more than 6 dB.", size=17, color=SOFT)
-for i, (v, name, note, cm, a, b, unit, ends) in enumerate(((A, "Plain boxes", f"Median {np.median(A):.0f} dB", "viridis", lo, hi, "SNR", None), (B, "The street in 3D", f"Median {np.median(B):.0f} dB", "viridis", lo, hi, "SNR", None),
-        (B - A, "The gap", "3D street minus boxes", LinearSegmentedColormap.from_list("gap", ["#b2182b", "#ef8a62", "#f7f7f7", "#67a9cf", "#2166ac"]), -15, 15, "", ("Weaker", "Stronger")))):
+for i, (v, name, note, cm, a, b, unit, ends) in enumerate(((A, "Buildings only", f"Flat concrete blocks. No trees, poles or storefronts.   Median {np.median(A):.0f} dB", "viridis", lo, hi, "SNR", None), (B, "The street in 3D", f"Trees, storefronts, poles and real materials.   Median {np.median(B):.0f} dB", "viridis", lo, hi, "SNR", None),
+        (B - A, "The gap", "3D street minus buildings only", LinearSegmentedColormap.from_list("gap", ["#b2182b", "#ef8a62", "#f7f7f7", "#67a9cf", "#2166ac"]), -15, 15, "", ("Weaker", "Stronger")))):
     y = .617 - i * .262; ax = fig.add_axes([.045, y, .80, .205]); im = ax.imshow(grid(v), extent=(-88, 44, 12, -12), cmap=cm, vmin=a, vmax=b, aspect="auto", interpolation="nearest"); ax.set_ylim(10.5, -10.5); ax.set_xticks([]); ax.set_yticks([]); ax.set_facecolor("#ededeb")
     for s in ax.spines.values(): s.set_visible(False)
     fig.text(.045, y + .213, name, size=18, weight=600, color=INK); fig.text(.845, y + .213, note, size=15, color=SOFT, ha="right")

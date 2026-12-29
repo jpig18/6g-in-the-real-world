@@ -2,24 +2,26 @@
 
 [![6G in the Real World, the 38 second film](media/film.webp)](https://jpig18.github.io/6g-in-the-real-world/media/film.mp4)
 
-**I simulated 6G from a real cell site on a real street. Then I ran it again with the street as plain boxes. On 45% of the sidewalk, the two answers were more than 6 dB apart.**
+**The latest research says most digital twin datasets rely on ["simplified, building-only environments"](https://arxiv.org/abs/2612.09180). So I simulated 6G on a real street twice: once with only the buildings, and once with the trees, storefronts, poles and materials too. On 45% of the sidewalk, the two answers were more than 6 dB apart.**
+
+"Buildings only" means each building is its outline raised to one flat height, all concrete, with nothing else on the street.
 
 [Click around the street, and see where the antenna points](https://jpig18.github.io/6g-in-the-real-world/) · [Watch the film](https://jpig18.github.io/6g-in-the-real-world/media/film.mp4) · [Get the numbers](results/comparisons.csv)
 
 Built over the holidays by [John Pignato](https://github.com/jpig18) on [OpenStreet3D](https://openstreet3d.org) and NVIDIA's open-source [Sionna](https://github.com/NVlabs/sionna).
 
-![Simulated signal on Elm Street: plain boxes, the street in 3D, and the gap between them](media/chart.png)
+![Simulated signal on Elm Street: buildings only, the street in 3D, and the gap between them](media/chart.png)
 
 ## What I found
 
 | | 3.5 GHz | 12.7 GHz | 28 GHz |
 | --- | --- | --- | --- |
-| Median SNR, plain boxes | 48.9 dB | 42.9 dB | 38.9 dB |
+| Median SNR, buildings only | 48.9 dB | 42.9 dB | 38.9 dB |
 | Median SNR, 3D street | 44.8 dB | 37.4 dB | 32.5 dB |
 | **Sidewalk where they differ by more than 6 dB** | **37%** | **45%** | **51%** |
 
 - **The gap grows with frequency.** That matters because 6G is headed up, into the 7 to 24 GHz range.
-- **Trees do the most.** Give the boxes the same ten trees and the 12.7 GHz figure falls from 45% to 21%.
+- **Trees do the most.** Add the same ten trees to the buildings-only version and the 12.7 GHz figure falls from 45% to 21%.
 - **The other half is the street itself.** Storefronts, poles, signs and roof shapes still move the signal by more than 6 dB on 21% of the sidewalk.
 - **Both versions have signal everywhere.** The site is only 100 to 230 m away, so this is about how strong it is, not whether you get any.
 

@@ -19,7 +19,7 @@ Both streets use the same settings unless a row says otherwise. The comparison f
 ## Street
 
 - **Materials** come from the surface names in the 3D model, mapped to ITU radio materials: brick, wood, glass, metal, and concrete for the rest. Painted street objects are treated as metal. Anything labelled fabric is left out.
-- **Boxes** are city outlines raised to the 70th percentile of LiDAR building height. Ten of the 224 had too few points and got 8.5 m.
+- **Buildings only** (called `box` in the code and results): city outlines raised to the 70th percentile of LiDAR building height. Ten of the 224 had too few points and got 8.5 m.
 - **Only the 11 buildings facing the block change** between the versions. The model's background buildings have approximate heights. One of them stood about 5 m too tall between the antennas and the street, so both versions keep LiDAR boxes there.
 - **Trees** stand where the model puts them, at its heights. Crown base and width come from federal aerial LiDAR. The model draws stock trees with leaves from about 1.5 m up, while the LiDAR says 2 to 5 m. Using the drawn shapes would raise the 12.7 GHz figure from 45% to 70%, so it matters.
 - **Foliage loss** is Weissberger's in-leaf formula: 0.64, 0.93 and 1.16 dB per metre at 3.5, 12.7 and 28 GHz. That is lower than the roughly 1.8 dB per metre measured at 12 to 13 GHz by [Abbasi et al.](https://arxiv.org/abs/2412.17864) Sionna has no foliage model of its own, so this is added in `src/simulate.py`.

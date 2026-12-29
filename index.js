@@ -1,4 +1,4 @@
-// Paint simulated 6G signal on a real street, and compare it with the same street as plain boxes.
+// Paint simulated 6G signal on a real street, and compare it with the same street with only its buildings.
 import { openModel } from 'https://openstreet3d.org/lib/model.js';
 
 const $ = s => document.querySelector(s), say = $('output');
@@ -57,14 +57,14 @@ function paint() {
   wipe(); $('#here').setAttribute('visibility', 'hidden');
   say.textContent = `On ${Math.round(data.over6[state.band])}% of the sidewalk the two differ by more than 6 dB. Click the street to compare a spot.`;
 }
-for (const [key, options] of [['show', [['box', 'Boxes'], ['street', '3D street'], ['difference', 'Difference']]], ['band', [['3.5', '3.5 GHz'], ['12.7', '12.7 GHz'], ['28', '28 GHz']]]]) {
+for (const [key, options] of [['show', [['box', 'Buildings'], ['street', '3D street'], ['difference', 'Difference']]], ['band', [['3.5', '3.5 GHz'], ['12.7', '12.7 GHz'], ['28', '28 GHz']]]]) {
   const row = $('.actions').appendChild(document.createElement('div'));
   for (const [v, text] of options) { const b = row.appendChild(document.createElement('button')); b.textContent = text; b.setAttribute('aria-pressed', state[key] === v); b.onclick = () => { state[key] = v; for (const o of row.children) o.setAttribute('aria-pressed', o === b); paint(); }; }
 }
 street.onClick((x, z) => {
   const i = at.get(`${Math.floor(x)},${Math.floor(z)}`); wipe(); if (i == null) return; $('#here').setAttribute('cx', x); $('#here').setAttribute('cy', z); $('#here').setAttribute('visibility', 'visible');
   const b = data.snr[state.band], d = b.street[i] - b.box[i]; street.label([x, street.height(x, z) + 1.5, z], `${b.street[i].toFixed(0)} dB`);
-  say.textContent = `Boxes say ${b.box[i].toFixed(0)} dB here. The 3D street says ${b.street[i].toFixed(0)} dB, ${Math.abs(d).toFixed(0)} dB ${d < 0 ? 'weaker' : 'stronger'}. The antenna is ${Math.round(Math.hypot(x - 140.03, z + 6.95))} m away.`;
+  say.textContent = `Buildings alone say ${b.box[i].toFixed(0)} dB here. The 3D street says ${b.street[i].toFixed(0)} dB, ${Math.abs(d).toFixed(0)} dB ${d < 0 ? 'weaker' : 'stronger'}. The antenna is ${Math.round(Math.hypot(x - 140.03, z + 6.95))} m away.`;
 });
 $('#look').onclick = () => { site.visible = true; $('#waves').setAttribute('aria-pressed', true); street.view([8, 5, 2.5], [38, 6, -1]); wipe(); };
 $('#waves').onclick = e => { site.visible = !site.visible; e.target.setAttribute('aria-pressed', site.visible); wipe(); };
