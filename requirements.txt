@@ -1,0 +1,8 @@
+sionna-rt==2.2.1
+numpy
+scipy
+shapely
+trimesh
+mapbox-earcut
+pillow
+matplotlib

@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+build/
+*.npz
+!data/*.npz
+!results/*.npz
