@@ -1,6 +1,6 @@
-# 6G in the Real World
+# Testing Real 6G Wireless Deployment Sites in a Digital Twin
 
-[![6G in the Real World, the 38 second film](media/film.webp)](https://jpig18.github.io/6g-in-the-real-world/media/film.mp4)
+[![Testing Real 6G Wireless Deployment Sites in a Digital Twin, the 38 second film](media/film.webp)](https://jpig18.github.io/6g-in-the-real-world/media/film.mp4)
 
 **The latest research says most digital twin datasets rely on ["simplified, building-only environments"](https://arxiv.org/abs/2612.09180). So I simulated 6G on a real street twice: once with only the buildings, and once with the trees, storefronts, poles and materials too. On 45% of the sidewalk, the two answers were more than 6 dB apart.**
 
